@@ -1,6 +1,6 @@
 import pytest
-from pr8.registry import Registry
-from pr8.people import Student, Teacher
+from people import Person, Student, Teacher, AnketaError
+from registry import Registry
 
 @pytest.fixture
 def test_registry(tmp_path):
@@ -55,16 +55,10 @@ def test_sorting(test_registry):
     assert test_registry.good[1].fio == "Петров Петр"
     assert test_registry.good[2].fio == "Сидорова Анна"
 
-def test_save_ok(test_registry, tmp_path):
-    path = tmp_path / "ok.txt"
-    test_registry.save_ok(path)
-    assert path.exists()
-    lines = path.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 3
-
-def test_save_errors(test_registry, tmp_path):
-    path = tmp_path / "errors.txt"
-    test_registry.save_errors(path)
+def test_save_all(test_registry, tmp_path):
+    path = tmp_path / "anketa.txt"
+    test_registry.save_all(path)
     assert path.exists()
     content = path.read_text(encoding="utf-8")
-    assert "неизвестный тип" in content
+    assert "Иванов Иван" in content
+    assert "плохая почта" in content

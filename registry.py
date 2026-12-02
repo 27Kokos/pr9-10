@@ -38,15 +38,28 @@ class Registry:
     def __len__(self):
         return len(self.good)
 
-    def save_ok(self, filename):
+    def poluchit(self, nomer):
+        if 1 <= nomer <= len(self.good):
+            return self.good[nomer - 1]
+        return None
+
+    def zamenit(self, nomer, person):
+        if 1 <= nomer <= len(self.good):
+            self.good[nomer - 1] = person
+            return True
+        return False
+
+    def udalit(self, nomer):
+        if 1 <= nomer <= len(self.good):
+            return self.good.pop(nomer - 1)
+        return None
+
+    def save_all(self, filename):
         with open(filename, "w", encoding="utf-8") as f:
             for p in self.good:
-                f.write(f"{p.fio};{p.email};{p.phone}\n")
-
-    def save_errors(self, filename):
-        with open(filename, "w", encoding="utf-8") as f:
+                f.write(p.v_stroku() + "\n")
             for b in self.bad:
-                f.write(f"Строка {b[0]}: {b[2]}\n{b[1]}\n")
+                f.write(b[1] + "\n")
 
     def stats(self):
         roles = {}

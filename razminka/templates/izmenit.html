@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Изменить фамилию №{{ nomer }}</h2>
+    <form method="POST">
+        <input type="text" name="fio" value="{{ fio }}">
+        <button type="submit">Сохранить</button>
+    </form>
+    <a href="{{ url_for('glavnaya') }}">Отмена</a>
+{% endblock %}

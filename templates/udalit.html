@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Удалить анкету «{{ person.fio }}»?</h2>
+    <form method="POST">
+        <button type="submit" style="color: red;">Да, удалить</button>
+    </form>
+    <a href="{{ url_for('index') }}">Отмена</a>
+{% endblock %}

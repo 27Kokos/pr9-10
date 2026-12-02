@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Список</title></head>
+<body>
+    <h2>Список фамилий</h2>
+    <ul>
+        {% for s in spisok %}
+            <li>
+                {{ s }} 
+                <a href="{{ url_for('izmenit', nomer=loop.index) }}">изменить</a> | 
+                <a href="{{ url_for('udalit_stranica', nomer=loop.index) }}">удалить</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

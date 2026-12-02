@@ -1,5 +1,6 @@
 import pytest
-from pr8.people import Person, Student, Teacher, AnketaError
+from people import Person, Student, Teacher, AnketaError
+from registry import Registry
 
 # ТЕСТЫ ФИО
 @pytest.mark.parametrize("raw, expected", [

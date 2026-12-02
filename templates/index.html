@@ -2,19 +2,22 @@
 {% block content %}
     <h2>Список анкет</h2>
     {% if good %}
-        <table>
-            <tr><th>№</th><th>ФИО</th><th>Роль</th><th>Телефон</th></tr>
+        <table border="1">
+            <tr><th>№</th><th>ФИО</th><th>Роль</th><th>Действия</th></tr>
             {% for p in good %}
                 <tr>
                     <td>{{ loop.index }}</td>
                     <td><a href="{{ url_for('anketa_stranica', nomer=loop.index) }}">{{ p.fio }}</a></td>
                     <td>{{ p.role() }}</td>
-                    <td>{{ p.masked_phone() }}</td>
+                    <td>
+                        <a href="{{ url_for('izmenit', nomer=loop.index) }}">Изменить</a> | 
+                        <a href="{{ url_for('udalit_stranica', nomer=loop.index) }}">Удалить</a>
+                    </td>
                 </tr>
             {% endfor %}
         </table>
     {% else %}
-        <p>Принятых анкет нет</p>
+        <p>Анкет нет</p>
     {% endif %}
     <p>Принято: {{ len_good }} | Отклонено: {{ len_bad }}</p>
 {% endblock %}
