@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Анкета №{{ nomer }}</h2>
+    <p><strong>ФИО:</strong> {{ person.fio }}</p>
+    <p><strong>Роль:</strong> {{ person.role() }}</p>
+    <p><strong>Почта:</strong> {{ person.email }}</p>
+    <p><strong>Телефон:</strong> {{ person.masked_phone() }}</p>
+    <p><strong>Доп:</strong> {{ person.extra() }}</p>
+    <a href="{{ url_for('index') }}">Назад</a>
+{% endblock %}

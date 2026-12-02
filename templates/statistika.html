@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Статистика</h2>
+    <h3>По ролям</h3>
+    <ul>{% for r, c in roles.items() %}<li>{{ r }}: {{ c }}</li>{% endfor %}</ul>
+    <h3>По группам</h3>
+    <ul>{% for g, c in groups.items() %}<li>{{ g }}: {{ c }}</li>{% endfor %}</ul>
+    <h3>Отклонённые</h3>
+    {% if bad %}
+        <ul>{% for b in bad %}<li>Строка {{ b[0] }}: {{ b[2] }}</li>{% endfor %}</ul>
+    {% else %}<p>Нет</p>{% endif %}
+{% endblock %}

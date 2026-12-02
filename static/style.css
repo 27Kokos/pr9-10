@@ -1,0 +1,42 @@
+body { 
+    font-family: sans-serif;
+    margin: 0; 
+    padding: 20px;
+    background: #ffffff52;
+ }
+header { 
+    background: #13778afe; 
+    color: #ffd1d1; 
+    padding: 10px; 
+    margin-bottom: 20px; 
+    border-radius: 10px ;
+}
+nav a { 
+    color: #fff; 
+    text-decoration: none; 
+    margin-right: 15px; 
+}
+main { 
+    background: #ffffff00; 
+    padding: 20px; 
+    border-radius: 5px; 
+}
+table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    margin-top: 10px; 
+}
+th, td { 
+    border: 1px solid #130101; 
+    padding: 8px; 
+    text-align: left; 
+}
+th { 
+    background: #f8111175; 
+}
+form input, form select, form button { 
+    display: block; 
+    margin: 10px 0; 
+    padding: 5px; 
+    width: 300px; 
+}

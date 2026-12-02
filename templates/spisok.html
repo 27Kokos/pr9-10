@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Страница списка{% endblock %}
+{% block content %}
+    <h2>Список фамилий</h2>
+    {% if spisok %}
+        <ul>
+            {% for s in spisok %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Список пуст</p>
+    {% endif %}
+{% endblock %}

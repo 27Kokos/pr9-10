@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Добавить анкету</h2>
+    {% if oshibka %}<p style="color:red;">Ошибка: {{ oshibka }}</p>{% endif %}
+    <form method="POST">
+        <select name="tip">
+            <option value="s" {% if dannye.tip == 's' %}selected{% endif %}>Студент</option>
+            <option value="t" {% if dannye.tip == 't' %}selected{% endif %}>Преподаватель</option>
+        </select><br>
+        <input type="text" name="fio" placeholder="ФИО" value="{{ dannye.fio or '' }}"><br>
+        <input type="text" name="mail" placeholder="Почта" value="{{ dannye.mail or '' }}"><br>
+        <input type="text" name="phone" placeholder="Телефон" value="{{ dannye.phone or '' }}"><br>
+        <input type="text" name="extra" placeholder="Группа/Кафедра" value="{{ dannye.extra or '' }}"><br>
+        <button type="submit">Добавить</button>
+    </form>
+{% endblock %}
